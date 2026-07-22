@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Redil - San Cristóbal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Contenedor General que centra la Tarjeta Estilo Software -->
+    <div id="login-wrapper" class="login-wrapper">
+        <div class="login-container-card">
+            
+            <!-- Columna Izquierda: Formulario de Ingreso -->
+            <div class="login-form-side">
+                <div class="login-logo-title">
+                    <h2>⛪ Redil San Cristóbal</h2>
+                    <p>Plataforma Ministerial de Crecimiento</p>
+                </div>
+                
+                <label class="input-label">Usuario</label>
+                <input type="text" id="input-user" placeholder="admin" value="admin">
+                
+                <label class="input-label">Contraseña</label>
+                <input type="password" id="input-pass" placeholder="••••" value="12345">
+                
+                <div class="login-options">
+                    <label><input type="checkbox"> Recordarme</label>
+                    <a href="#" onclick="alert('Contacta al administrador.'); return false;">¿Olvidó su contraseña?</a>
+                </div>
+                
+                <button type="button" onclick="realizarLogin()">Iniciar Sesión</button>
+                <div id="error-lbl" style="display: none; color: #C73F23; font-size: 13px; margin-top: 10px; text-align: center;">Usuario o contraseña incorrectos.</div>
+            </div>
+
+            <!-- Columna Derecha: Imagen o Panel Visual con Fondo -->
+            <div class="login-image-side">
+                <div class="image-overlay-text">
+                    <h3>EVIDENCIANDO EL CRECIMIENTO</h3>
+                    <p>Seguimiento y acompañamiento de los procesos formativos de nuestra comunidad.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Panel del Dashboard Principal (Oculto hasta iniciar sesión) -->
+    <div id="dashboard-panel" style="display: none; width: 100vw; height: 100vh; background: #f8fafc; flex-direction: column; overflow-y: auto;">
+        <div class="dashboard-header">
+            <h1>Panel de Miembros</h1>
+            <button onclick="realizarLogout()" class="btn-logout">Cerrar Sesión</button>
+        </div>
+        <div id="members-grid-target"></div>
+    </div>
+
+    <!-- Archivos JavaScript -->
+    <script src="js/miembros.js"></script>
+    <script>
+        function realizarLogin() {
+            const user = document.getElementById('input-user').value.trim();
+            const pass = document.getElementById('input-pass').value.trim();
+            const errorLbl = document.getElementById('error-lbl');
+            const loginWrapper = document.getElementById('login-wrapper');
+            const dashboardPanel = document.getElementById('dashboard-panel');
+
+            if (user === 'admin' && pass === '12345') {
+                errorLbl.style.display = 'none';
+                loginWrapper.style.display = 'none';
+                dashboardPanel.style.display = 'flex';
+
+                // Llamamos a la función encargada de pintar las tarjetas de los miembros
+                if (typeof renderDashboardMiembros === 'function') {
+                    renderDashboardMiembros();
+                }
+            } else {
+                errorLbl.style.display = 'block';
+            }
+        }
+
+        function realizarLogout() {
+            document.getElementById('dashboard-panel').style.display = 'none';
+            document.getElementById('login-wrapper').style.display = 'flex';
+            document.getElementById('input-pass').value = '';
+        }
+    </script>
+</body>
+</html>

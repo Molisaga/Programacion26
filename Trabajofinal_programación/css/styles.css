@@ -1,0 +1,268 @@
+/* Estructura general de fondo limpio */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef2f6;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Contenedor que centra la tarjeta principal */
+.login-wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* La tarjeta blanca principal estilo software corporativo */
+.login-container-card {
+    display: flex;
+    width: 950px;
+    height: 540px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+/* Columna Izquierda: Formulario */
+.login-form-side {
+    width: 48%;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.login-logo-title h2 {
+    margin: 0 0 5px 0;
+    color: #1e3a8a;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.login-logo-title p {
+    margin: 0 0 25px 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.input-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.login-form-side input[type="text"],
+.login-form-side input[type="password"] {
+    width: 105%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background: #f8fafc;
+    transition: all 0.3s;
+}
+
+.login-form-side input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 22px;
+}
+
+.login-options a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+.login-form-side button {
+    width: 105%;
+    padding: 13px;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(29, 78, 216, 0.2);
+}
+
+.login-form-side button:hover {
+    background: #1e40af;
+}
+
+/* Columna Derecha: Con Imagen de Fondo, Degradado y Textos Centrados y Grandes */
+.login-image-side {
+    width: 52%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(30, 58, 138, 0.82) 100%), url('../img/portada.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.image-overlay-text {
+    color: #ffffff;
+    max-width: 340px;
+}
+
+.image-overlay-text h3 {
+    margin: 0 0 15px 0;
+    font-size: 26px; /* Título más grande */
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    line-height: 1.2;
+}
+
+.image-overlay-text p {
+    margin: 0;
+    font-size: 15px; /* Eslogan más grande y legible */
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+/* Panel del Dashboard Principal de Miembros */
+#dashboard-panel {
+    width: 100vw;
+    height: 100vh;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.dashboard-header {
+    background: #ffffff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.btn-logout {
+    padding: 8px 16px;
+    background: #C73F23;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#members-grid-target {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card-member {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.name-txt {
+    font-weight: bold;
+    color: #1e293b;
+    font-size: 15px;
+    margin-bottom: 8px;
+    min-height: 40px;
+}
+
+.badge-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.row-data {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #475569;
+}
+
+.row-label {
+    font-weight: 600;
+    color: #64748b;
+}
+
+.procesos-lista-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    font-size: 11px;
+    text-align: left;
+}
+
+.growth-box {
+    margin-top: 15px;
+    text-align: left;
+}
+
+.growth-txt {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #475569;
+}
+
+.bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+}
